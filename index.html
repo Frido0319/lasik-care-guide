@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>近视手术后，好好照顾自己</title>
+<style>
+/* Hallmark · macrostructure: Long Document · tone: soft · anchor hue: warm */
+/* Hallmark · pre-emit critique: P5 H4 E5 S4 R5 V5 */
+:root {
+  /* 色板（设计文档 §5，锁定值） */
+  --color-paper: #FFFAF6;
+  --color-macaron-pink: #F9DAD5;
+  --color-macaron-cream: #F7E8DC;
+  --color-macaron-apricot: #F5E3CF;
+  --color-macaron-lilac: #E8E2F4;
+  --color-macaron-mint: #DCEAE0;
+  --color-macaron-sky: #DCE7F0;
+  --color-ink: #3D3A38;
+  --color-ink-soft: rgba(61, 58, 56, 0.72);
+  --color-accent: #E8A8A0;
+  --color-line: rgba(61, 58, 56, 0.12);
+
+  /* 字体栈 */
+  --font-round: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+  /* 字号 */
+  --text-display: 3.2rem;
+  --text-h2: 1.45rem;
+  --text-body: 1rem;
+  --text-sm: 0.9rem;
+
+  /* 4pt 间距刻度 */
+  --space-4xs: 0.25rem;
+  --space-3xs: 0.5rem;
+  --space-2xs: 0.75rem;
+  --space-xs: 1rem;
+  --space-sm: 1.25rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+
+  /* 形状 */
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  /* 排版 */
+  --leading-body: 1.8;
+
+  /* 阴影 */
+  --shadow-card: 0 10px 30px rgba(232, 168, 160, 0.14);
+}
+
+* { box-sizing: border-box; }
+
+html, body { overflow-x: clip; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-round);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  padding: var(--space-2xl) var(--space-md) var(--space-xl);
+  text-align: center;
+  background: linear-gradient(160deg, var(--color-macaron-pink), var(--color-macaron-cream) 48%, var(--color-macaron-apricot));
+  overflow: clip;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero::before {
+  width: 320px; height: 320px;
+  left: -90px; top: -110px;
+  background: radial-gradient(circle, rgba(232, 168, 160, 0.35), transparent 62%);
+}
+
+.hero::after {
+  width: 300px; height: 300px;
+  right: -80px; bottom: -120px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55), transparent 60%);
+}
+
+.hero-inner {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.hero h1 {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-display);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.hero-accent {
+  position: relative;
+  white-space: nowrap;
+}
+
+.hero-accent::after {
+  content: "";
+  position: absolute;
+  left: -0.05em; right: -0.05em; bottom: 0.08em;
+  height: 0.3em;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  opacity: 0.5;
+  z-index: -1;
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+  letter-spacing: 0.12em;
+}
+
+/* ---------- 吸顶导航 ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 250, 246, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.nav ul {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-2xs) var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4xs);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav ul::-webkit-scrollbar { display: none; }
+
+.nav a {
+  display: inline-block;
+  padding: var(--space-3xs) var(--space-2xs);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: var(--text-sm);
+  transition: color 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav a:hover {
+  color: var(--color-accent);
+  background: var(--color-macaron-pink);
+}
+
+.nav a:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* ---------- 阶段卡片 ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md) var(--space-lg);
+}
+
+.card {
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  scroll-margin-top: 88px;
+}
+
+.card-1 { background: var(--color-macaron-pink); }
+.card-2 { background: var(--color-macaron-cream); }
+.card-3 { background: var(--color-macaron-apricot); }
+.card-4 { background: var(--color-macaron-lilac); }
+.card-5 { background: var(--color-macaron-mint); }
+.card-6 { background: var(--color-macaron-sky); }
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.icon-chip {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--color-accent);
+  display: grid;
+  place-items: center;
+}
+
+.icon-chip svg {
+  width: 25px;
+  height: 25px;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: var(--text-h2);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+.check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 1.5em;
+  margin-bottom: var(--space-2xs);
+  font-size: 0.95rem;
+  color: var(--color-ink);
+}
+
+.check-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.encourage {
+  margin: var(--space-md) 0 0;
+  padding-top: var(--space-xs);
+  border-top: 1px dashed var(--color-line);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+/* ---------- 关键提醒横幅 ---------- */
+.warning {
+  max-width: 1080px;
+  margin: 0 auto var(--space-2xl);
+  padding: var(--space-lg);
+  border-radius: var(--radius-card);
+  background: var(--color-macaron-pink);
+  border: 1px solid rgba(232, 168, 160, 0.4);
+  scroll-margin-top: 88px;
+}
+
+.warning-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-bottom: var(--space-xs);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.warning-head .mark {
+  font-size: 1.2rem;
+  color: var(--color-accent);
+}
+
+.warning-sub {
+  margin: 0 0 var(--space-xs);
+  font-size: 0.95rem;
+  color: var(--color-ink-soft);
+}
+
+.warning ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.warning li {
+  position: relative;
+  padding-left: 1.5em;
+  margin-bottom: var(--space-2xs);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.warning li::before {
+  content: "⚠";
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+  font-size: 0.85em;
+}
+
+/* ---------- 落款 + 免责声明 ---------- */
+.footer {
+  text-align: center;
+  padding: var(--space-xl) var(--space-md);
+  border-top: 1px solid var(--color-line);
+}
+
+.footer .sign-off {
+  margin: 0 0 var(--space-xs);
+  color: var(--color-ink-soft);
+}
+
+.footer .disclaimer {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+/* ---------- 响应式基线 ---------- */
+@media (max-width: 768px) {
+  :root { --text-display: 2.2rem; }
+  .hero { padding: var(--space-lg) var(--space-sm) var(--space-md); }
+  .grid { grid-template-columns: minmax(0, 1fr); padding: var(--space-lg) var(--space-sm); }
+  .card { padding: var(--space-md); }
+  .nav ul { justify-content: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>近视手术后，<span class="hero-accent">好好照顾自己</span></h1>
+    <p class="hero-sub">全流程恢复指南 · 术前到长期</p>
+  </div>
+</header>
+
+<nav class="nav" aria-label="恢复阶段导航">
+  <ul>
+    <li><a href="#pre">术前</a></li>
+    <li><a href="#day0">手术当天</a></li>
+    <li><a href="#day1">第1天</a></li>
+    <li><a href="#week1">第1周</a></li>
+    <li><a href="#month1">第1个月</a></li>
+    <li><a href="#longterm">长期</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="grid">
+
+    <section id="pre" class="card card-1" aria-labelledby="t-pre">
+      <div class="card-head">
+        <span class="icon-chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <rect x="3" y="5" width="18" height="16" rx="3"/>
+            <path d="M8 3v4"/>
+            <path d="M16 3v4"/>
+            <path d="M3 10h18"/>
+            <path d="m8.5 14.5 2 2 4.5-4.5"/>
+          </svg>
+        </span>
+        <h2 id="t-pre">术前准备</h2>
+      </div>
+      <ul class="check-list">
+        <li>停戴隐形眼镜：软性至少 1 周，硬性 RGP 至少 1 个月</li>
+        <li>度数稳定（近 1-2 年变化小）</li>
+        <li>术前全面检查：角膜厚度、屈光度、眼压、眼底</li>
+        <li>术前按医嘱滴抗生素眼药水</li>
+        <li>提前洗头洗澡（术后几天不能碰水）</li>
+        <li>手术当天素颜、不戴首饰、穿宽松衣物、找人陪同</li>
+        <li>安排好术后休息时间</li>
+      </ul>
+      <p class="encourage">准备得越充分，心就越定。慢慢来，一切都会顺利的 💗</p>
+    </section>
+
+    <section id="day0" class="card card-2" aria-labelledby="t-day0">
+      <div class="card-head">
+        <span class="icon-chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>
+            <circle cx="12" cy="12" r="2.5"/>
+          </svg>
+        </span>
+        <h2 id="t-day0">手术当天</h2>
+      </div>
+      <ul class="check-list">
+        <li>全程几分钟，盯住手术灯的光点配合医生就好</li>
+        <li>术后当天眼酸、流泪、异物感、畏光都是正常反应</li>
+        <li>千万别揉眼睛</li>
+        <li>睡觉戴透明眼罩，防无意识揉眼</li>
+        <li>尽量闭眼休息、少看屏幕</li>
+      </ul>
+      <p class="encourage">今天你辛苦了。闭眼睡个好觉，让眼睛好好休息 🌙</p>
+    </section>
+
+    <section id="day1" class="card card-3" aria-labelledby="t-day1">
+      <div class="card-head">
+        <span class="icon-chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M12 3.2c3.4 4.1 5.6 7 5.6 9.6a5.6 5.6 0 1 1-11.2 0c0-2.6 2.2-5.5 5.6-9.6Z"/>
+            <circle cx="9.8" cy="13.8" r=".9" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <h2 id="t-day1">术后第 1 天</h2>
+      </div>
+      <ul class="check-list">
+        <li>去复查，医生评估恢复情况</li>
+        <li>开始按时滴眼药水：抗生素 + 激素 + 人工泪液（别漏、别自己停）</li>
+        <li>视力模糊、看近吃力、有重影是正常的，会慢慢恢复</li>
+        <li>少看手机屏幕，多闭眼休息</li>
+      </ul>
+      <p class="encourage">别着急，眼睛正在一天天变好 💗</p>
+    </section>
+
+    <section id="week1" class="card card-4" aria-labelledby="t-week1">
+      <div class="card-head">
+        <span class="icon-chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <rect x="3.2" y="9" width="6" height="6" rx="1.8"/>
+            <rect x="14.8" y="9" width="6" height="6" rx="1.8"/>
+            <path d="M9.2 12h5.6"/>
+            <path d="M3.2 9 1.6 6.4"/>
+            <path d="M20.8 9l1.6-2.6"/>
+          </svg>
+        </span>
+        <h2 id="t-week1">术后第 1 周</h2>
+      </div>
+      <ul class="check-list">
+        <li>眼睛不能进水：洗脸用毛巾擦、洗头仰着洗</li>
+        <li>不揉眼、不做剧烈运动</li>
+        <li>出门戴墨镜（防风沙、防紫外线）</li>
+        <li>饮食清淡，少吃辛辣刺激和海鲜</li>
+        <li>眼药水按医嘱滴，按时复查</li>
+      </ul>
+      <p class="encourage">一周啦，最难的时候已经过去，继续加油 ✨</p>
+    </section>
+
+    <section id="month1" class="card card-5" aria-labelledby="t-month1">
+      <div class="card-head">
+        <span class="icon-chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M12 20.6S4.5 16 4.5 9.9C4.5 7 6.9 4.6 9.6 4.6c1.7 0 2.8.9 3.4 1.6.6-.7 1.7-1.6 3.4-1.6 2.7 0 5.1 2.4 5.1 5.3 0 6.1-7.5 10.7-7.5 10.7Z"/>
+          </svg>
+        </span>
+        <h2 id="t-month1">术后第 1 个月</h2>
+      </div>
+      <ul class="check-list">
+        <li>复查；别急着化妆（尤其眼妆：睫毛膏、眼线）</li>
+        <li>不游泳、不泡温泉、不去桑拿</li>
+        <li>避免对抗性运动，防眼部撞击</li>
+        <li>控制连续用眼：每 20 分钟看 20 英尺外 20 秒（20-20-20 法则）</li>
+        <li>干眼、夜间眩光常见，备人工泪液，多数会缓解</li>
+      </ul>
+      <p class="encourage">恢复是一场温柔的长跑，别对自己太严格 🌿</p>
+    </section>
+
+    <section id="longterm" class="card card-6" aria-labelledby="t-longterm">
+      <div class="card-head">
+        <span class="icon-chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <circle cx="12" cy="12" r="8.5"/>
+            <path d="M12 7.5V12l3 2"/>
+          </svg>
+        </span>
+        <h2 id="t-longterm">长期（1 个月后）</h2>
+      </div>
+      <ul class="check-list">
+        <li>定期复查：3 个月 / 6 个月 / 1 年</li>
+        <li>好习惯：光线充足、保持用眼距离、多户外自然光</li>
+        <li>出现眼红不退、剧烈疼痛、视力突然下降 → 别等，立刻就医</li>
+      </ul>
+      <p class="encourage">愿你从此看得清每一寸喜欢的世界 🌸</p>
+    </section>
+
+  </div>
+
+  <aside class="warning" aria-label="关键提醒">
+    <p class="warning-head"><span class="mark" aria-hidden="true">⚠</span>关键提醒 · 绝对别做的事</p>
+    <p class="warning-sub">恢复期这几天，这四件事一定守住：</p>
+    <ul>
+      <li>不揉眼：术后眼睛最怕碰，痒也别揉</li>
+      <li>眼睛不进水：洗脸避开眼睛，洗头仰着洗</li>
+      <li>别漏停眼药：按医嘱滴，别漏、别自己停</li>
+      <li>异常立即就医：眼红不退、剧烈疼痛、视力骤降，别等</li>
+    </ul>
+  </aside>
+</main>
+
+<footer class="footer">
+  <p class="sign-off">写给你的术后恢复小指南 💗</p>
+  <p class="disclaimer">以上内容为通用术后护理共识，具体请以你的主刀医生医嘱为准。</p>
+</footer>
+
+</body>
+</html>
