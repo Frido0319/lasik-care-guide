@@ -355,7 +355,22 @@ body {
   .hero { padding: var(--space-lg) var(--space-sm) var(--space-md); }
   .grid { grid-template-columns: minmax(0, 1fr); padding: var(--space-lg) var(--space-sm); }
   .card { padding: var(--space-md); }
+  .warning { padding: var(--space-md); }
   .nav ul { justify-content: flex-start; }
+}
+
+@media (max-width: 480px) {
+  /* 导航横向可滚动：右侧淡出渐变，提示还有更多项目 */
+  .nav::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 32px;
+    background: linear-gradient(to left, var(--color-paper), transparent);
+    pointer-events: none;
+  }
 }
 </style>
 </head>
